@@ -1,0 +1,47 @@
+html_code = """
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career AI</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input, button { padding: 10px; margin: 5px; }
+        .box { margin-top: 20px; padding: 10px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+<h2>Career Path AI</h2>
+
+<input type="text" id="query" placeholder="Enter your goal..." size="50" />
+<button onclick="sendQuery()">Submit</button>
+
+<div class="box" id="result"></div>
+
+<script>
+async function sendQuery() {
+    const input = document.getElementById("query").value;
+
+    const res = await fetch("http://127.0.0.1:8000/query", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_input: input })
+    });
+
+    const data = await res.json();
+
+    document.getElementById("result").innerHTML = `
+        <h3>Missing Skills</h3>
+        ${data.graph.missing_skills.join(", ")}
+
+        <h3>Explanation</h3>
+        ${data.explanation}
+    `;
+}
+</script>
+
+</body>
+</html>
+"""
+
+print("Updated backend with real LLM + Neo4j integration")
